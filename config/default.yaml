@@ -1,0 +1,85 @@
+camera:
+  index: 0
+  width: 1280
+  height: 720
+  fps: 30
+  backend: auto
+  mirror: true
+calib:
+  file: data/calibration.json
+  board:
+    cols: 9
+    rows: 6
+    square_mm: 25.0
+  min_views: 8
+  zero_pose_file: data/zero_pose.json
+models:
+  face_landmarker: models/face_landmarker.task
+  hand_landmarker: models/hand_landmarker.task
+  pose_landmarker: models/pose_landmarker_lite.task
+  yolo_weights: models/yolo26n.pt
+  cigarette_weights: models/cigarette_cigdet_yolo26n.pt
+  behavior_weights: ''
+  use_behavior: false
+  device: auto
+  imgsz: 640
+  conf: 0.35
+  iou: 0.45
+  half: false
+inference:
+  face_hz: 30.0
+  hand_hz: 12.0
+  yolo_hz: 10.0
+  max_queue: 4
+thresholds:
+  head:
+    yaw_limit: 25.0
+    pitch_up_limit: 18.0
+    pitch_down_limit: 22.0
+    roll_limit: 20.0
+    duration_s: 1.2
+    ema_alpha: 0.35
+  fatigue:
+    ear_closed: 0.16
+    ear_open: 0.2
+    blink_max_s: 0.4
+    closed_alarm_s: 1.5
+    perclos_window_s: 30.0
+    perclos_alarm: 0.3
+    perclos_min_window_s: 10.0
+    blink_rate_window_s: 60.0
+  smoking:
+    conf: 0.35
+    hand_mouth_dist: 0.12
+    duration_s: 1.0
+    score_smooth: 0.4
+  phone:
+    conf: 0.35
+    hand_phone_dist: 0.15
+    ear_phone_dist: 0.18
+    duration_s: 1.0
+    view_angle_pitch: 15.0
+recording:
+  dir: data/recordings
+  fps: 20.0
+  fourcc: mp4v
+  segment_minutes: 10
+  max_days: 14
+  max_total_gb: 8.0
+  enabled: true
+storage:
+  db: data/dms.sqlite3
+  sample_hz: 2.0
+  export_dir: data/exports
+ui:
+  curve_window_s: 60
+  curve_refresh_hz: 10.0
+  theme: dark
+  show_landmarks: true
+  show_boxes: true
+  show_axis: true
+  show_all_landmarks: true
+  show_decision_points: true
+  show_fps: true
+log_dir: data/logs
+log_level: INFO

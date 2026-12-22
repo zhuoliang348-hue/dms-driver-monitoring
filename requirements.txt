@@ -1,0 +1,28 @@
+# DMS 依赖清单（Python 3.12）
+#
+# 安装方式（会把依赖装进项目内的 .venv，不占用 C 盘）：
+#     powershell -ExecutionPolicy Bypass -File setup_env.ps1
+#
+# 注意：torch / torchvision 不写在这里，因为要指定 CUDA 索引：
+#     pip install --index-url https://download.pytorch.org/whl/cu121 torch==2.5.1 torchvision==0.20.1
+# setup_env.ps1 已自动处理，并在失败时回落 CPU 版。
+
+# ---- 数值与图像 ----
+numpy==2.3.5
+opencv-contrib-python==5.1.0.95
+scipy==1.17.1
+pandas==2.3.3
+
+# ---- 配置与系统 ----
+PyYAML==6.0.3
+psutil==7.2.2
+
+# ---- 图形界面 ----
+PySide6==6.12.0
+pyqtgraph==0.14.0
+
+# ---- 感知与检测 ----
+mediapipe==1.2.3
+ultralytics==8.4.222
+onnxruntime==1.20.1
+

@@ -1,0 +1,41 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- 项目内虚拟环境与缓存(不提交) ----
+.venv/
+.pip-cache/
+.tmp/
+benchmark_runs/
+
+# ---- 运行时数据(含隐私内容，绝不提交) ----
+data/
+!data/.gitkeep
+
+# ---- 模型权重(体积大，按需下载/训练) ----
+models/*.pt
+models/*.onnx
+models/*.task
+models/*.engine
+
+# ---- 训练产物 ----
+data/runs/
+data/exports/
+*.log
+
+# ---- 编辑器与本地密钥 ----
+.vscode/
+.idea/
+.env
+.env.*
+!.env.example
+*.sqlite3*
+*.db
+*.bak
+*.swp
+Thumbs.db
+desktop.ini
